@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft PowerPoint Interaktif — SMK Negeri 1 Bulakamba</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:var(--ppt)">P</div>
+        <div>
+          <h1><span class="brand-main">MICROSOFT POWERPOINT</span><span class="brand-sep"> — </span><span class="brand-tagline">APLIKASI PENGOLAH PRESENTASI</span></h1>
+        </div>
+      </a>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Buka Menu" aria-expanded="false" onclick="toggleMobileMenu()">&#9776;</button>
+      <nav class="nav-pills" id="mainNav">
+        <a href="index.html" class="nav-btn">🏠 Portal</a>
+        <button class="nav-btn ppt-active" onclick="showTab('p1', this)">1. Konsep &amp; Menu</button>
+        <button class="nav-btn" onclick="showTab('p2', this)">2. Studio Transisi</button>
+        <button class="nav-btn" onclick="showTab('p3', this)">3. 4 Dimensi Animasi</button>
+        <button class="nav-btn" onclick="showTab('p4', this)">4. Desain K3LH &amp; Kuis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1 -->
+    <section id="p1" class="tab-panel active">
+      <div class="card" style="border-top:4px solid var(--ppt)">
+        <h3>📊 Apa itu Microsoft PowerPoint?</h3>
+        <p class="subtitle">Perangkat lunak Microsoft Office untuk menyampaikan, menyajikan, dan mengemukakan informasi secara visual menarik di perkantoran, pemerintahan, dan dunia pendidikan.</p>
+        <div class="grid-2">
+          <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
+            <h4>Tiga Aturan Emas Membuat Presentasi:</h4>
+            <ol style="margin:10px 0 0 18px;font-size:0.9rem;line-height:1.8">
+              <li><strong>Siapkan Kanvas:</strong> Tambahkan slide baru (<em>Home → New Slide</em>).</li>
+              <li><strong>Isi Konten:</strong> Masukkan teks, gambar, bagan, atau media.</li>
+              <li><strong>Poles Tampilan:</strong> Ubah tema &amp; desain agar terlihat profesional.</li>
+            </ol>
+          </div>
+          <div style="background:var(--ppt-light);padding:16px;border-radius:10px;border:1px solid #f5b7a5">
+            <h4>Anatomi Ruang Kerja &amp; Shortcut Penting:</h4>
+            <p style="font-size:0.88rem;margin:6px 0"><strong>Menu Bar (Ribbon)</strong> • <strong>Thumbnail Area</strong> • <strong>Kanvas Utama</strong></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+              <code>Ctrl + S</code> Simpan
+              <code>Ctrl + D</code> Duplikat
+              <code>Delete</code> Hapus
+              <code>F5</code> Mulai Presentasi
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sim-card" style="border-top:4px solid var(--ppt)">
+        <h3>⚖️ Bandingkan Langsung: Slide Terlalu Penuh vs Slide Profesional (Prinsip 6×6)</h3>
+        <p class="subtitle">Banyak pemula menaruh semua paragraf ke dalam slide. Klik tombol untuk melihat perbedaannya bagi audiens:</p>
+        <div class="word-toolbar">
+          <button type="button" class="tool-btn active" onclick="toggleSlideRule('bad', this)">❌ Slide Buruk (Penuh Teks)</button>
+          <button type="button" class="tool-btn" onclick="toggleSlideRule('good', this)">✅ Slide Baik (Ringkas &amp; Visual)</button>
+        </div>
+        <div class="ppt-stage" style="min-height:210px">
+          <div class="ppt-slide-box" id="slideRuleBox" style="text-align:left;transition:all 0.35s ease">
+            <h4 style="color:#991b1b;margin-bottom:6px">Pengertian dan Sejarah Keselamatan dan Kesehatan Kerja di Lingkungan Sekolah</h4>
+            <p style="font-size:0.76rem;color:#334155;line-height:1.45">
+              Keselamatan dan kesehatan kerja atau yang biasa disingkat dengan K3LH merupakan sebuah upaya penting yang wajib dilaksanakan oleh seluruh warga sekolah termasuk guru maupun siswa ketika sedang berada di laboratorium komputer maupun bengkel praktik. Hal ini bertujuan agar tidak terjadi kecelakaan kerja seperti tersengat listrik atau cedera akibat posisi duduk yang kurang tepat saat menggunakan komputer dalam waktu lama di sekolah setiap harinya.
+            </p>
+          </div>
+        </div>
+        <div class="sim-explain-box" id="slideRuleExplain">
+          ⚠️ <strong>Masalah:</strong> Audiens akan sibuk membaca tulisan kecil daripada mendengarkan pembicara!
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: STUDIO TRANSISI -->
+    <section id="p2" class="tab-panel">
+      <div class="card">
+        <h3>🎬 Live Studio: Transisi (Transitions — Skala Makro)</h3>
+        <p class="subtitle"><strong>Transitions</strong> memindahkan seluruh halaman slide (dari Slide A ke Slide B). Pilih efek di bawah untuk melihat animasinya secara langsung:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn" onclick="playTransition('tr-fade', 'Fade')">Fade</button>
+          <button class="tool-btn" onclick="playTransition('tr-push', 'Push')">Push</button>
+          <button class="tool-btn" onclick="playTransition('tr-wipe', 'Wipe')">Wipe</button>
+          <button class="tool-btn" onclick="playTransition('tr-split', 'Split')">Split</button>
+          <button class="tool-btn" onclick="playTransition('tr-reveal', 'Reveal')">Reveal</button>
+        </div>
+        <div class="ppt-stage">
+          <div class="ppt-slide-box" id="transitionSlide">
+            <span style="color:var(--ppt);font-weight:800;font-size:0.82rem">CONTOH SLIDE PRESENTASI</span>
+            <h2 id="trTitle" style="margin:8px 0">Klik tombol transisi di atas!</h2>
+            <p style="color:var(--muted);font-size:0.9rem">Seluruh halaman slide akan berpindah dengan efek yang Anda pilih.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 4 DIMENSI ANIMASI -->
+    <section id="p3" class="tab-panel">
+      <div class="card">
+        <h3>✨ Live Studio: 4 Dimensi Animasi Objek (Skala Mikro)</h3>
+        <p class="subtitle"><strong>Animations</strong> menggerakkan objek spesifik (teks, gambar, grafik) <em>di dalam</em> satu slide. Klik salah satu dimensi di bawah:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn" onclick="playObjAnim('act-entrance', 'Entrance (Masuk): Contoh Fly In')">1. Entrance (Fly In)</button>
+          <button class="tool-btn" onclick="playObjAnim('act-emphasis', 'Emphasis (Penekanan): Contoh Spin')">2. Emphasis (Spin)</button>
+          <button class="tool-btn" onclick="playObjAnim('act-exit', 'Exit (Keluar): Contoh Fly Out')">3. Exit (Fly Out)</button>
+          <button class="tool-btn" onclick="playObjAnim('act-motion', 'Motion Path (Perpindahan Jalur)')">4. Motion Path</button>
+        </div>
+        <div class="ppt-stage">
+          <div class="ppt-slide-box">
+            <p id="animDesc" style="font-weight:700;color:var(--text);margin-bottom:8px">Pilih salah satu kategori animasi di atas:</p>
+            <div class="anim-actor" id="animActor">OBJEK</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DESAIN K3LH & KUIS -->
+    <section id="p4" class="tab-panel">
+      <div class="card">
+        <h3>🎨 Transformasi Visual: Studi Kasus K3LH (Tab Design)</h3>
+        <p class="subtitle">Klik tombol untuk membandingkan slide polos <strong>Sebelum</strong> vs <strong>Sesudah</strong> diberi tema Design:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn active" onclick="toggleK3lh(false, this)">Sebelum Diberi Design</button>
+          <button class="tool-btn" onclick="toggleK3lh(true, this)">✨ Sesudah Diberi Design</button>
+        </div>
+        <div class="ppt-slide-box" id="k3lhBox" style="max-width:100%;text-align:left;border:1.5px solid var(--border)">
+          <h3 style="margin-bottom:8px">K3LH — Kesehatan dan Keselamatan Kerja</h3>
+          <ol style="margin-left:18px;font-size:0.9rem">
+            <li>Mencegah terjadinya kecelakaan kerja</li>
+            <li>Diwajibkan oleh UU Tenaga Kerja</li>
+            <li>Menciptakan suasana kerja yang sehat, aman, dan nyaman</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📝 Kuis Cepat Microsoft PowerPoint</h3>
+        <div id="pptQuiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="login-modal-backdrop" aria-hidden="true">
+    <div class="login-modal-card">
+      <button type="button" class="login-close" onclick="closeLoginModal()" aria-label="Tutup">&times;</button>
+      <h3>Login Akses Modul</h3>
+      <p>Masukkan password untuk mengakses Microsoft Word, Excel, dan PowerPoint.</p>
+      <form id="loginForm" onsubmit="return submitLogin(event)">
+        <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="off" required />
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" class="btn btn-login-submit">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

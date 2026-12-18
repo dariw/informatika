@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Word Interaktif — SMK Negeri 1 Bulakamba</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:var(--word)">W</div>
+        <div>
+          <h1><span class="brand-main">MICROSOFT WORD</span><span class="brand-sep"> — </span><span class="brand-tagline">APLIKASI PENGOLAH KATA</span></h1>
+        </div>
+      </a>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Buka Menu" aria-expanded="false" onclick="toggleMobileMenu()">&#9776;</button>
+      <nav class="nav-pills" id="mainNav">
+        <a href="index.html" class="nav-btn">🏠 Portal</a>
+        <button class="nav-btn word-active" onclick="showTab('w1', this)">1. Pengenalan</button>
+        <button class="nav-btn" onclick="showTab('w2', this)">2. Perataan &amp; Indent</button>
+        <button class="nav-btn" onclick="showTab('w3', this)">3. Spasi &amp; Left Tab</button>
+        <button class="nav-btn" onclick="showTab('w4', this)">4. Surat Resmi &amp; Kuis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1 -->
+    <section id="w1" class="tab-panel active">
+      <div class="card" style="border-top:4px solid var(--word)">
+        <h3>📘 Apa itu Microsoft Word?</h3>
+        <p class="subtitle">Microsoft Word adalah aplikasi pengolah kata (<em>word processor</em>) bagian dari paket Microsoft 365 — berfungsi seperti "Kertas Digital" tanpa kesalahan permanen.</p>
+        <div class="grid-2">
+          <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
+            <h4>Siklus 4 Fungsi Utama Dokumen:</h4>
+            <ol style="margin:10px 0 0 18px;font-size:0.9rem;line-height:1.8">
+              <li><strong>Membuat Dokumen:</strong> Surat, laporan, makalah, proposal, undangan, CV.</li>
+              <li><strong>Mengedit &amp; Memformat:</strong> Jenis/ukuran huruf, paragraf, spasi, margin, bullet.</li>
+              <li><strong>Menyisipkan Objek:</strong> Gambar, tabel, grafik, Shapes, WordArt, Header &amp; Footer.</li>
+              <li><strong>Menyimpan &amp; Mencetak:</strong> Simpan digital (<code>.docx</code>, <code>.pdf</code>) atau cetak fisik.</li>
+            </ol>
+          </div>
+          <div style="background:var(--word-light);padding:16px;border-radius:10px;border:1px solid #bfdbfe">
+            <h4>Aturan Emas &amp; Shortcut Produktivitas:</h4>
+            <p style="font-size:0.88rem;margin:8px 0"><strong>Isi Dulu, Format Kemudian:</strong> 1. Ketik (fokus ide) → 2. Simpan (<code>Ctrl+S</code>) → 3. Rapikan format.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <code>Ctrl + S</code> Simpan
+              <code>Ctrl + P</code> Cetak
+              <code>Ctrl + B</code> Tebal (Bold)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sim-card" style="border-top:4px solid var(--word)">
+        <h3>🎨 Lab Interaktif: Coba Format Teks (B / I / U / Ukuran / Warna / Bullet)</h3>
+        <p class="subtitle">Klik tombol di bawah seperti di Ribbon Microsoft Word sungguhan — lihat perubahan langsung pada dokumen &amp; <strong>shortcut keyboard</strong>-nya!</p>
+        <div class="word-toolbar" id="wordFormatBar">
+          <button type="button" class="tool-btn" onclick="toggleWordFmt('bold', this)"><strong>B</strong> Bold (Ctrl+B)</button>
+          <button type="button" class="tool-btn" onclick="toggleWordFmt('italic', this)"><em>I</em> Italic (Ctrl+I)</button>
+          <button type="button" class="tool-btn" onclick="toggleWordFmt('underline', this)"><u>U</u> Underline (Ctrl+U)</button>
+          <button type="button" class="tool-btn" onclick="setWordSize('13px', '10 pt (Kecil)', this)">A- 10pt</button>
+          <button type="button" class="tool-btn active" onclick="setWordSize('16px', '12 pt (Standar)', this)">A 12pt</button>
+          <button type="button" class="tool-btn" onclick="setWordSize('21px', '16 pt (Judul)', this)">A+ 16pt</button>
+          <button type="button" class="tool-btn" onclick="setWordColor('#1e293b', 'Hitam Standar', this)">Hitam</button>
+          <button type="button" class="tool-btn" onclick="setWordColor('#2b579a', 'Biru Microsoft Word', this)">Biru</button>
+          <button type="button" class="tool-btn" onclick="setWordColor('#dc2626', 'Merah Penekanan', this)">Merah</button>
+          <button type="button" class="tool-btn" onclick="toggleWordHighlight(this)">Stabilo (Highlight)</button>
+        </div>
+        <div class="word-paper sim-paper-glow" id="wordFmtPaper" style="font-size:16px;color:#1e293b;line-height:1.6">
+          <span id="wordFmtText">Siswa SMK Negeri 1 Bulakamba belajar mengolah dokumen profesional menggunakan Microsoft Word. Coba klik tombol <strong>Bold</strong>, <em>Italic</em>, atau ganti warna teks di atas untuk melihat efeknya secara langsung!</span>
+        </div>
+        <div class="sim-explain-box" id="wordFmtExplain">
+          💡 <strong>Panduan Pemula:</strong> Pilih (blok) teks terlebih dahulu di Word, lalu klik tombol format atau tekan kombinasi shortcut di keyboard.
+        </div>
+      </div>
+
+      <div class="card sim-card">
+        <h3>📋 Simulator Daftar: Bullets vs Numbering</h3>
+        <p class="subtitle">Kapan pakai <strong>Bullets (simbol)</strong> dan kapan pakai <strong>Numbering (angka)</strong>? Klik untuk membandingkan:</p>
+        <div class="word-toolbar">
+          <button type="button" class="tool-btn active" onclick="setWordList('plain', this)">Teks Biasa (Sulit Dibaca)</button>
+          <button type="button" class="tool-btn" onclick="setWordList('bullet', this)">• Bullets (Tidak Berurutan)</button>
+          <button type="button" class="tool-btn" onclick="setWordList('number', this)">1. Numbering (Langkah Berurutan)</button>
+        </div>
+        <div class="word-paper" id="wordListPaper" style="min-height:110px">
+          Buka Microsoft Word<br/>Ketik isi dokumen<br/>Simpan dengan Ctrl + S<br/>Rapikan format huruf dan paragraf
+        </div>
+        <div class="sim-explain-box" id="wordListExplain">
+          💡 <strong>Tips:</strong> Teks tanpa daftar terlihat menumpuk. Gunakan <strong>Bullets</strong> untuk daftar barang/poin bebas, dan <strong>Numbering</strong> untuk prosedur/langkah kerja yang wajib berurutan!
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: SIMULATOR PERATAAN & INDENTASI -->
+    <section id="w2" class="tab-panel">
+      <div class="card">
+        <h3>🎬 Simulator Interaktif: Perataan Paragraf (Alignment)</h3>
+        <p class="subtitle">Klik tombol di bawah untuk menganimasikan perataan teks pada lembar kerja Microsoft Word:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn active" onclick="setAlign('left', 'Ctrl + L', this)">⬅ Rata Kiri (Ctrl+L)</button>
+          <button class="tool-btn" onclick="setAlign('center', 'Ctrl + E', this)">↔ Rata Tengah (Ctrl+E)</button>
+          <button class="tool-btn" onclick="setAlign('right', 'Ctrl + R', this)">➡ Rata Kanan (Ctrl+R)</button>
+          <button class="tool-btn" onclick="setAlign('justify', 'Ctrl + J', this)">☰ Justify (Ctrl+J)</button>
+        </div>
+        <div class="ruler-bar"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <div class="word-paper" id="alignPaper" style="text-align:left">
+          <strong>Contoh Paragraf Microsoft Word</strong><br/><br/>
+          Microsoft Word memudahkan kita mengubah teks yang berantakan menjadi dokumen profesional. Gunakan <strong>Align Left (Ctrl+L)</strong> untuk isi standar, <strong>Center (Ctrl+E)</strong> khusus judul, <strong>Align Right (Ctrl+R)</strong> untuk tanggal/lokasi surat, dan <strong>Justify (Ctrl+J)</strong> agar sisi kiri dan kanan rata rapi seperti buku cetak.
+        </div>
+        <p id="alignStatus" style="margin-top:10px;font-weight:700;color:var(--word);font-size:0.88rem">Aktif: Align Left (Ctrl + L) — Format bawaan default.</p>
+      </div>
+
+      <div class="card">
+        <h3>📏 Simulator Indentasi Paragraf (Anatomi Ruler)</h3>
+        <p class="subtitle">Pilih jenis indentasi untuk melihat pergerakan baris pertama maupun seluruh paragraf:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn active" onclick="setIndent('none', this)">Normal</button>
+          <button class="tool-btn" onclick="setIndent('first', this)">First Line Indent (Tab)</button>
+          <button class="tool-btn" onclick="setIndent('hanging', this)">Hanging Indent (Ctrl+T)</button>
+          <button class="tool-btn" onclick="setIndent('left', this)">Left Indent (Ctrl+M)</button>
+          <button class="tool-btn" onclick="setIndent('right', this)">Right Indent (2 cm)</button>
+        </div>
+        <div class="word-paper" id="indentPaper">
+          Saputra, A. (2026). Panduan Microsoft Word Lengkap untuk SMK Negeri 1 Bulakamba. Brebes: Penerbit Teknologi Informatika. Contoh paragraf ini memperlihatkan bagaimana segitiga atas (First Line), segitiga bawah (Hanging), dan kotak bawah (Left Indent) bekerja pada dokumen resmi maupun daftar pustaka.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LINE SPACING & LEFT TAB -->
+    <section id="w3" class="tab-panel">
+      <div class="card">
+        <h3>↕ Simulator Line Spacing &amp; Paragraph Spacing</h3>
+        <p class="subtitle">Ubah jarak antar baris dalam satu paragraf menggunakan tombol shortcut:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn" onclick="setSpacing(1.0, this)">Single 1.0 (Ctrl + 1)</button>
+          <button class="tool-btn active" onclick="setSpacing(1.5, this)">1.5 Lines (Ctrl + 5)</button>
+          <button class="tool-btn" onclick="setSpacing(2.0, this)">Double 2.0 (Ctrl + 2)</button>
+        </div>
+        <div class="word-paper" id="spacingPaper" style="line-height:1.5">
+          <strong>Line Spacing</strong> adalah jarak antar baris di dalam satu paragraf. Semakin besar nilainya (1.0 padat, 1.5 standar, 2.0 longgar), semakin lega keterbacaan (readability) dokumen Anda. Sedangkan <strong>Paragraph Spacing</strong> adalah jarak sebelum (Before) dan sesudah (After) paragraf.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Jebakan Spasi vs Teknik Profesional Left Tab</h3>
+        <p class="subtitle">Klik tombol untuk membandingkan hasil mengetik titik dua (:) dengan spasi manual vs <strong>Left Tab</strong>:</p>
+        <div class="word-toolbar">
+          <button class="tool-btn active" onclick="toggleBiodata('bad', this)">❌ Jebakan Spasi (Tidak Rata)</button>
+          <button class="tool-btn" onclick="toggleBiodata('good', this)">✅ Gunakan Left Tab (Sejajar Presisi)</button>
+        </div>
+        <div id="biodataPreview" class="biodata-box">
+          Nama     : Budi<br/>
+          Alamat       : Jakarta<br/>
+          Pekerjaan   : Guru
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SURAT RESMI & KUIS -->
+    <section id="w4" class="tab-panel">
+      <div class="card">
+        <h3>📄 Studi Kasus: Anatomi Surat Resmi</h3>
+        <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;padding:18px;font-size:0.9rem;line-height:1.7">
+          <strong>1. Kop Surat (Header):</strong> Nama instansi besar &amp; tebal (Bold) + garis pemisah.<br/>
+          <strong>2. Tanggal &amp; Nomor:</strong> Gunakan <code>Align Right</code> di kanan atas (contoh: Brebes, 17 Desember 2026).<br/>
+          <strong>3. Tujuan:</strong> Kepada Yth...<br/>
+          <strong>4. Isi Surat:</strong> Bahasa jelas, sopan, dan gunakan <code>Justify (Ctrl+J)</code>.<br/>
+          <strong>5. Tanda Tangan:</strong> Gunakan Indent atau Tab di bagian kanan bawah.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📝 Kuis Cepat Microsoft Word</h3>
+        <div id="wordQuiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="login-modal-backdrop" aria-hidden="true">
+    <div class="login-modal-card">
+      <button type="button" class="login-close" onclick="closeLoginModal()" aria-label="Tutup">&times;</button>
+      <h3>Login Akses Modul</h3>
+      <p>Masukkan password untuk mengakses Microsoft Word, Excel, dan PowerPoint.</p>
+      <form id="loginForm" onsubmit="return submitLogin(event)">
+        <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="off" required />
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" class="btn btn-login-submit">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

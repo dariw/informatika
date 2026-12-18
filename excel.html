@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsoft Excel Interaktif — SMK Negeri 1 Bulakamba</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" style="background:var(--excel)">X</div>
+        <div>
+          <h1><span class="brand-main">MICROSOFT EXCEL</span><span class="brand-sep"> — </span><span class="brand-tagline">APLIKASI PENGOLAH ANGKA</span></h1>
+        </div>
+      </a>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Buka Menu" aria-expanded="false" onclick="toggleMobileMenu()">&#9776;</button>
+      <nav class="nav-pills" id="mainNav">
+        <a href="index.html" class="nav-btn">🏠 Portal</a>
+        <button class="nav-btn excel-active" onclick="showTab('e1', this)">1. Pengenalan &amp; Sel</button>
+        <button class="nav-btn" onclick="showTab('e2', this)">2. Studio Rumus</button>
+        <button class="nav-btn" onclick="showTab('e3', this)">3. Live Simulator</button>
+        <button class="nav-btn" onclick="showTab('e4', this)">4. Operator &amp; Kuis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PENGENALAN & ANATOMI SEL -->
+    <section id="e1" class="tab-panel active">
+      <div class="card" style="border-top:4px solid var(--excel)">
+        <h3>📗 Apa itu Microsoft Excel?</h3>
+        <p class="subtitle">Aplikasi pengolah angka (<em>spreadsheet</em>) yang tersusun atas baris (<em>row</em>) dan kolom (<em>column</em>) untuk mengolah data, menghitung rumus otomatis, dan membuat grafik.</p>
+        <div class="grid-2">
+          <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
+            <h4>Anatomi Ruang Kerja Excel:</h4>
+            <ol style="margin:10px 0 0 18px;font-size:0.9rem;line-height:1.8">
+              <li><strong>Column (Kolom):</strong> Membujur vertikal, diberi label huruf (<code>A</code>, <code>B</code>, <code>C</code>, ...).</li>
+              <li><strong>Row (Baris):</strong> Membujur horizontal, diberi label angka (<code>1</code>, <code>2</code>, <code>3</code>, ...).</li>
+              <li><strong>Cell (Sel):</strong> Perpotongan kolom &amp; baris (contoh: <code>B2</code>).</li>
+              <li><strong>Range:</strong> Kumpulan beberapa sel (contoh: <code>A1:C5</code>).</li>
+              <li><strong>Formula Bar:</strong> Tempat menampilkan &amp; mengedit isi/rumus sel aktif.</li>
+            </ol>
+          </div>
+          <div style="background:var(--excel-light);padding:16px;border-radius:10px;border:1px solid #86efac">
+            <h4>Cara Cepat Buka Excel &amp; Shortcut:</h4>
+            <p style="font-size:0.88rem;margin:8px 0">Tekan <code>Win + R</code> → ketik <code>excel</code> → tekan <code>Enter</code>.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <code>=</code> Awal rumus
+              <code>Enter</code> Eksekusi
+              <code>Ctrl + S</code> Simpan
+              <code>Ctrl + ;</code> Tanggal
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sim-card" style="border-top:4px solid var(--excel)">
+        <h3>🎯 Klik Sel Interaktif: Kenali Kolom, Baris &amp; Alamat Sel</h3>
+        <p class="subtitle">Bingung apa itu <code>B2</code> atau <code>C3</code>? <strong>Klik kotak sel mana saja</strong> pada tabel mini di bawah ini untuk melihat sorotan kolom, baris, dan Formula Bar secara langsung!</p>
+        <div class="sim-formula-bar">
+          <div class="sim-name-box" id="simCellName">B2</div>
+          <div class="sim-fx-icon">fx</div>
+          <div class="sim-fx-input" id="simCellValue">Klik sel di bawah untuk melihat isinya...</div>
+        </div>
+        <div class="excel-table-wrap">
+          <table class="excel-sheet sim-cell-grid" id="simCellGrid">
+            <thead>
+              <tr>
+                <th></th>
+                <th data-col="A">A</th>
+                <th data-col="B">B</th>
+                <th data-col="C">C</th>
+                <th data-col="D">D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th data-row="1">1</th>
+                <td data-addr="A1" data-val="Nama Barang" onclick="selectSimCell(this)">Nama Barang</td>
+                <td data-addr="B1" data-val="Harga" onclick="selectSimCell(this)">Harga</td>
+                <td data-addr="C1" data-val="Jumlah" onclick="selectSimCell(this)">Jumlah</td>
+                <td data-addr="D1" data-val="Total" onclick="selectSimCell(this)">Total</td>
+              </tr>
+              <tr>
+                <th data-row="2">2</th>
+                <td data-addr="A2" data-val="Buku Tulis" onclick="selectSimCell(this)">Buku Tulis</td>
+                <td data-addr="B2" data-val="5000" onclick="selectSimCell(this)">5000</td>
+                <td data-addr="C2" data-val="3" onclick="selectSimCell(this)">3</td>
+                <td data-addr="D2" data-val="=B2*C2 → 15000" onclick="selectSimCell(this)">15000</td>
+              </tr>
+              <tr>
+                <th data-row="3">3</th>
+                <td data-addr="A3" data-val="Pulpen" onclick="selectSimCell(this)">Pulpen</td>
+                <td data-addr="B3" data-val="3000" onclick="selectSimCell(this)">3000</td>
+                <td data-addr="C3" data-val="4" onclick="selectSimCell(this)">4</td>
+                <td data-addr="D3" data-val="=B3*C3 → 12000" onclick="selectSimCell(this)">12000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sim-explain-box" id="simCellExplain">
+          💡 <strong>Cara Membaca Alamat Sel:</strong> Selalu sebut <strong>HURUF KOLOM</strong> dulu, lalu <strong>ANGKA BARIS</strong>. Contoh: Kolom <code>B</code> + Baris <code>2</code> = Sel <code>B2</code>.
+        </div>
+      </div>
+
+      <div class="card sim-card">
+        <h3>⚡ Animasi Langkah Hitung: Mengapa Hasil <code>=2+3*4</code> Bukan 20?</h3>
+        <p class="subtitle">Klik tombol <strong>Mulai Animasi Langkah</strong> untuk melihat bagaimana Excel mengerjakan prioritas operator (PEMDAS / KABATAKU) secara bertahap:</p>
+        <div class="word-toolbar">
+          <button type="button" class="tool-btn excel-tool active" onclick="playPemdasStep(1, this)">Langkah 1: =2+3*4</button>
+          <button type="button" class="tool-btn excel-tool" onclick="playPemdasStep(2, this)">Langkah 2: Kali Dulu (3*4=12)</button>
+          <button type="button" class="tool-btn excel-tool" onclick="playPemdasStep(3, this)">Langkah 3: Tambah (2+12=14)</button>
+          <button type="button" class="tool-btn excel-tool" onclick="playPemdasStep(4, this)">Bandingkan: =(2+3)*4</button>
+        </div>
+        <div class="sim-pemdas-stage" id="pemdasStage">
+          <div class="sim-pemdas-eq" id="pemdasEq">= 2 + 3 * 4</div>
+          <div class="sim-explain-box" id="pemdasExplain" style="margin-top:12px">
+            Excel <strong>tidak</strong> menghitung asal dari kiri ke kanan, melainkan mengikuti urutan prioritas matematika: <strong>Kurung → Pangkat → Kali/Bagi → Tambah/Kurang</strong>.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 2: STUDIO RUMUS -->
+    <section id="e2" class="tab-panel">
+      <div class="card">
+        <h3>✨ Studio Interaktif Rumus Dasar Excel</h3>
+        <p class="subtitle">Klik salah satu rumus di bawah untuk melihat sintaks, fungsi, dan hasil perhitungannya dari data contoh <code>A1:A5</code> (<code>80, 90, 75, 85, 70</code>):</p>
+        <div class="word-toolbar" id="excelFormulaBar">
+          <button class="tool-btn excel-tool active" onclick="showExcelFormula('SUM', this)">=SUM()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('AVERAGE', this)">=AVERAGE()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('MAX', this)">=MAX()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('MIN', this)">=MIN()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('COUNT', this)">=COUNT()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('IF', this)">=IF()</button>
+          <button class="tool-btn excel-tool" onclick="showExcelFormula('SQRT', this)">=SQRT()</button>
+        </div>
+        <div class="excel-preview" id="excelFormulaPreview">
+          <div class="fx-badge">fx</div>
+          <div>
+            <div id="fxSyntax" style="font-family:Consolas,monospace;font-weight:800;font-size:1.05rem;color:var(--excel-dark)">=SUM(A1:A5)</div>
+            <div id="fxDesc" style="font-size:0.9rem;color:var(--muted);margin-top:4px">Menjumlahkan seluruh nilai angka pada range A1 sampai A5.</div>
+            <div id="fxResult" style="margin-top:10px;display:inline-block;background:var(--excel-light);color:var(--excel-dark);padding:6px 14px;border-radius:8px;font-weight:800">Hasil: 400</div>
+          </div>
+        </div>
+
+        <div class="fx-sim-wrap" id="fxSimWrap">
+          <div class="fx-sim-header">
+            <span>📊 Tabel Preview &amp; Animasi Range: <code id="fxRangeLabel">A1:A5</code></span>
+            <button type="button" class="tool-btn excel-tool" onclick="replayExcelFormulaAnim()">▶ Putar Ulang Animasi</button>
+          </div>
+          <div class="excel-table-wrap" style="margin-bottom:10px">
+            <table class="excel-sheet fx-sim-table" id="fxSimTable">
+              <thead>
+                <tr>
+                  <th style="width:44px"></th>
+                  <th>A (Nilai)</th>
+                  <th>B (Keterangan)</th>
+                </tr>
+              </thead>
+              <tbody id="fxSimTableBody">
+                <tr data-row="1"><th>1</th><td id="fxCellA1" data-val="80">80</td><td id="fxCellB1">Data ke-1</td></tr>
+                <tr data-row="2"><th>2</th><td id="fxCellA2" data-val="90">90</td><td id="fxCellB2">Data ke-2</td></tr>
+                <tr data-row="3"><th>3</th><td id="fxCellA3" data-val="75">75</td><td id="fxCellB3">Data ke-3</td></tr>
+                <tr data-row="4"><th>4</th><td id="fxCellA4" data-val="85">85</td><td id="fxCellB4">Data ke-4</td></tr>
+                <tr data-row="5"><th>5</th><td id="fxCellA5" data-val="70">70</td><td id="fxCellB5">Data ke-5</td></tr>
+                <tr data-row="6" class="fx-row-result"><th>6</th><td id="fxCellResult" style="font-weight:900">400</td><td id="fxCellResultLabel" style="font-weight:800">=SUM(A1:A5)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sim-explain-box" id="fxStepLog">
+            💡 Klik tombol rumus di atas untuk melihat <strong>animasi sel satu per satu</strong> saat Excel menghitung!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE EXCEL SIMULATOR -->
+    <section id="e3" class="tab-panel">
+      <div class="card">
+        <h3>🧮 Live Excel Simulator (Ubah Angka Langsung!)</h3>
+        <p class="subtitle">Ubah nilai siswa di bawah ini dan lihat rumus <strong>SUM, AVERAGE, MAX, MIN,</strong> dan <strong>IF (Keterangan)</strong> terhitung otomatis secara real-time:</p>
+        <div class="excel-table-wrap">
+          <table class="excel-sheet">
+            <thead>
+              <tr>
+                <th></th>
+                <th>A (Nama)</th>
+                <th>B (Tugas)</th>
+                <th>C (UTS)</th>
+                <th>D (UAS)</th>
+                <th>E (Rata-rata)</th>
+                <th>F (Keterangan)</th>
+              </tr>
+            </thead>
+            <tbody id="excelSimBody"></tbody>
+          </table>
+        </div>
+        <div class="excel-summary" id="excelSimSummary"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OPERATOR PRIORITAS & KUIS -->
+    <section id="e4" class="tab-panel">
+      <div class="card">
+        <h3>⚡ Urutan Prioritas Operator (PEMDAS / KABATAKU)</h3>
+        <div class="grid-2">
+          <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid var(--border)">
+            <ol style="margin-left:18px;font-size:0.9rem;line-height:1.85">
+              <li><code>( )</code> Kurung — dikerjakan paling dulu</li>
+              <li><code>^</code> Pangkat</li>
+              <li><code>*</code> Kali dan <code>/</code> Bagi</li>
+              <li><code>+</code> Tambah dan <code>-</code> Kurang</li>
+            </ol>
+          </div>
+          <div style="background:var(--excel-light);padding:16px;border-radius:10px;border:1px solid #86efac">
+            <h4 style="margin-bottom:6px">Operator Perbandingan:</h4>
+            <p style="font-size:0.88rem;line-height:1.8">
+              <code>=</code> Sama dengan &nbsp;•&nbsp; <code>&lt;&gt;</code> Tidak sama dengan<br/>
+              <code>&gt;</code> Lebih dari &nbsp;•&nbsp; <code>&lt;</code> Kurang dari<br/>
+              <code>&gt;=</code> Lebih dari/sama &nbsp;•&nbsp; <code>&lt;=</code> Kurang dari/sama
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📝 Kuis Cepat Microsoft Excel</h3>
+        <div id="excelQuiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="login-modal-backdrop" aria-hidden="true">
+    <div class="login-modal-card">
+      <button type="button" class="login-close" onclick="closeLoginModal()" aria-label="Tutup">&times;</button>
+      <h3>Login Akses Modul</h3>
+      <p>Masukkan password untuk mengakses Microsoft Word, Excel, dan PowerPoint.</p>
+      <form id="loginForm" onsubmit="return submitLogin(event)">
+        <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="off" required />
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" class="btn btn-login-submit">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

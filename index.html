@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Informatika: Microsoft Office — SMK Negeri 1 Bulakamba</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- PRELOADER / SAFELAYOUT LOADING (v30) -->
+  <div id="pagePreloader" class="page-preloader" aria-label="Memuat Portal Informatika">
+    <div class="preloader-box">
+      <div class="preloader-logo-wrap preloader-flip-wrap">
+        <img src="images/logo-mapel.png" alt="Logo Mapel Informatika SMK Negeri 1 Bulakamba" class="preloader-logo" />
+      </div>
+      <p class="preloader-text">Informatika - Nebula</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-sekolah.png" alt="Logo SMK Negeri 1 Bulakamba" class="brand-logo" />
+        <div>
+          <span class="brand-school-title">SMK Negeri 1 Bulakamba</span>
+        </div>
+      </a>
+      <button type="button" class="xp-pill login-pill" id="loginBtn" onclick="openLoginModal()">Login</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-hero">
+      <h2 class="typewriter-title">
+        <span class="typewriter-line"><span id="typewriterLine1">Media Pembelajaran Interaktif</span><span class="typewriter-cursor" id="cursor1">|</span></span>
+        <span class="typewriter-line"><span id="typewriterLine2">Mapel Informatika</span><span class="typewriter-cursor" id="cursor2" style="display:none">|</span></span>
+      </h2>
+    </section>
+
+    <section class="portal-grid">
+      <!-- MICROSOFT WORD -->
+      <article class="portal-card card-word">
+        <div class="app-badge badge-word">W</div>
+        <h3>Microsoft Word</h3>
+        <a href="word.html" class="btn btn-word">Buka Microsoft Word →</a>
+      </article>
+
+      <!-- MICROSOFT EXCEL -->
+      <article class="portal-card card-excel">
+        <div class="app-badge badge-excel">X</div>
+        <h3>Microsoft Excel</h3>
+        <a href="excel.html" class="btn btn-excel">Buka Microsoft Excel →</a>
+      </article>
+
+      <!-- MICROSOFT POWERPOINT -->
+      <article class="portal-card card-ppt">
+        <div class="app-badge badge-ppt">P</div>
+        <h3>Microsoft PowerPoint</h3>
+        <a href="powerpoint.html" class="btn btn-ppt">Buka Microsoft PowerPoint →</a>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="login-modal-backdrop" aria-hidden="true">
+    <div class="login-modal-card">
+      <button type="button" class="login-close" onclick="closeLoginModal()" aria-label="Tutup">&times;</button>
+      <h3>Login Akses Modul</h3>
+      <p>Masukkan password untuk mengakses Microsoft Word, Excel, dan PowerPoint.</p>
+      <form id="loginForm" onsubmit="return submitLogin(event)">
+        <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="off" required />
+        <div id="loginError" class="login-error"></div>
+        <button type="submit" class="btn btn-login-submit">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

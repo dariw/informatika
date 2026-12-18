@@ -1,0 +1,2575 @@
+:root {
+  --word: #2b579a;
+  --word-dark: #1b3a6b;
+  --word-light: #e8f0fe;
+  --excel: #107c41;
+  --excel-dark: #0a522a;
+  --excel-light: #e6f5ec;
+  --ppt: #c43e1c;
+  --ppt-dark: #8e2a11;
+  --ppt-light: #fceae5;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #d8e2ec;
+  --text: #0f172a;
+  --muted: #475569;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+code {
+  font-family: 'Consolas', monospace;
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+/* TOPBAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2b579a, #107c41, #c43e1c);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+}
+
+.brand h1 { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+.brand span { font-size: 0.76rem; color: var(--muted); }
+
+.nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.nav-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { border-color: #64748b; color: var(--text); transform: translateY(-1px); }
+.nav-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.nav-btn.word-active { background: var(--word); color: #fff; border-color: var(--word); }
+.nav-btn.ppt-active { background: var(--ppt); color: #fff; border-color: var(--ppt); }
+
+.xp-pill {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid #fde68a;
+}
+
+/* PORTAL HERO */
+.container {
+  max-width: 1200px;
+  margin: 26px auto;
+  padding: 0 18px 60px;
+}
+
+.portal-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.14);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.portal-hero h2 { font-size: 2rem; margin-bottom: 10px; }
+.portal-hero p { color: #cbd5e1; max-width: 720px; margin: 0 auto; font-size: 1rem; }
+
+/* 3 PORTAL CARDS */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.portal-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.portal-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(15,23,42,0.12); }
+.portal-card.card-word:hover { border-color: var(--word); }
+.portal-card.card-excel:hover { border-color: var(--excel); }
+.portal-card.card-ppt:hover { border-color: var(--ppt); }
+
+.app-badge {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.badge-word { background: linear-gradient(135deg, #3b73c4, var(--word-dark)); }
+.badge-excel { background: linear-gradient(135deg, #16a34a, var(--excel-dark)); }
+.badge-ppt { background: linear-gradient(135deg, #e05a33, var(--ppt-dark)); }
+
+.portal-card h3 { font-size: 1.35rem; font-weight: 800; }
+.portal-card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+.feature-list {
+  list-style: none;
+  font-size: 0.84rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-word { background: var(--word); color: #fff; }
+.btn-word:hover { background: var(--word-dark); }
+.btn-excel { background: var(--excel); color: #fff; }
+.btn-excel:hover { background: var(--excel-dark); }
+.btn-ppt { background: var(--ppt); color: #fff; }
+.btn-ppt:hover { background: var(--ppt-dark); }
+.btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+.btn-outline:hover { background: #f1f5f9; }
+
+/* MODULE PANELS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.subtitle { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+
+.tab-panel { display: none; animation: fadeSlide 0.3s ease; }
+.tab-panel.active { display: block; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* WORD SIMULATOR */
+.word-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+
+.tool-btn {
+  padding: 7px 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tool-btn.active { background: var(--word); color: #fff; border-color: var(--word); }
+
+.word-paper {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 28px 32px;
+  min-height: 150px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  color: #1e293b;
+  transition: all 0.3s ease;
+}
+
+.ruler-bar {
+  background: #e2e8f0;
+  height: 22px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #475569;
+  align-items: center;
+}
+
+.biodata-box {
+  font-family: 'Consolas', monospace;
+  font-size: 0.96rem;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  padding: 16px 20px;
+  border-radius: 8px;
+  line-height: 1.9;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.biodata-table {
+  border-collapse: collapse;
+  font-family: 'Segoe UI', sans-serif;
+}
+.biodata-table td { padding: 3px 8px 3px 0; }
+
+/* POWERPOINT SIMULATOR */
+.ppt-stage {
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 28px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.ppt-slide-box {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+}
+
+/* Transition Animations */
+.tr-fade { animation: trFade 0.7s ease; }
+@keyframes trFade { from { opacity: 0; } to { opacity: 1; } }
+.tr-push { animation: trPush 0.6s ease; }
+@keyframes trPush { from { transform: translateX(100%); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+.tr-wipe { animation: trWipe 0.65s ease; }
+@keyframes trWipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.tr-split { animation: trSplit 0.65s ease; }
+@keyframes trSplit { from { transform: scaleX(0.1); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+.tr-reveal { animation: trReveal 0.7s ease; }
+@keyframes trReveal { from { transform: translateY(45px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* 4 Animation Dimensions */
+.anim-actor {
+  width: 120px;
+  height: 70px;
+  margin: 14px auto;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e05a33, #c43e1c);
+  color: #fff;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(196,62,28,0.35);
+}
+
+.act-entrance { animation: actFlyIn 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes actFlyIn { from { transform: translateY(80px) scale(0.6); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+.act-emphasis { animation: actSpin 0.85s ease; }
+@keyframes actSpin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.22); } 100% { transform: rotate(360deg) scale(1); } }
+
+.act-exit { animation: actFlyOut 0.8s ease forwards; }
+@keyframes actFlyOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(180px) scale(0.5); opacity: 0; } }
+
+.act-motion { animation: actPath 1.4s ease-in-out; }
+@keyframes actPath {
+  0% { transform: translate(-110px, 0); }
+  35% { transform: translate(-30px, -45px); }
+  70% { transform: translate(55px, 35px); }
+  100% { transform: translate(110px, 0); }
+}
+
+.k3lh-styled {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+  border: 3px solid #10b981 !important;
+  color: #065f46 !important;
+}
+
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 13px;
+  margin-bottom: 6px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.quiz-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 700; }
+.quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+.footer-note {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* EXCEL MODULE STYLES */
+.nav-btn.excel-active { background: var(--excel); color: #fff; border-color: var(--excel); }
+.excel-tool.active { background: var(--excel) !important; color: #fff !important; border-color: var(--excel) !important; }
+
+.excel-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.fx-badge {
+  background: var(--excel);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.excel-table-wrap { overflow-x: auto; margin-bottom: 14px; }
+
+.excel-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.excel-sheet th, .excel-sheet td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 10px;
+  text-align: center;
+}
+
+.excel-sheet th {
+  background: #e2e8f0;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.excel-sheet td:first-child {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #475569;
+  width: 36px;
+}
+
+.excel-sheet input[type="number"] {
+  width: 66px;
+  padding: 5px 6px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.excel-sheet input[type="number"]:focus {
+  outline: none;
+  border-color: var(--excel);
+  background: var(--excel-light);
+}
+
+.badge-lulus {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.badge-remedial {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.excel-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.excel-stat {
+  background: var(--excel-light);
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.excel-stat span { display: block; font-size: 0.76rem; color: var(--excel-dark); font-weight: 700; }
+.excel-stat strong { font-size: 1.25rem; color: var(--excel-dark); }
+
+/* LOGO PORTAL & BRAND */
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 2px;
+  border: 1px solid var(--border);
+}
+
+.hero-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-logo-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.hero-logo-card:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.hero-logo-card img {
+  height: 76px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* =====================================================================
+   NEBULA-STYLE ANIMATIONS (Background Particle, Glow, 3D Tilt & Progress)
+   ===================================================================== */
+#nebulaCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #2b579a, #107c41, #c43e1c, #0ea5e9);
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.55);
+}
+
+.portal-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.portal-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 40%, rgba(56, 189, 248, 0.16), transparent 45%),
+              radial-gradient(circle at 75% 60%, rgba(16, 185, 129, 0.14), transparent 45%);
+  animation: nebulaDrift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes nebulaDrift {
+  0% { transform: translate(-4%, -3%) rotate(0deg); }
+  100% { transform: translate(4%, 3%) rotate(4deg); }
+}
+
+.portal-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-logo-card {
+  animation: floatLogo 4.5s ease-in-out infinite;
+}
+
+.hero-logo-card:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.portal-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.portal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.13), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.portal-card:hover::after {
+  opacity: 1;
+}
+
+
+/* =====================================================================
+   ENHANCED NEBULA ANIMATED BACKGROUND (Ambient Orbs + Starfield + Glow)
+   ===================================================================== */
+body {
+  background: linear-gradient(135deg, #060b16 0%, #0b1526 50%, #081c24 100%) !important;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+#nebulaCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.nebula-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nebula-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.38;
+  animation: orbFloat 16s ease-in-out infinite alternate;
+}
+
+.nebula-orb.orb-1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, #0ea5e9, transparent 70%);
+  top: -120px;
+  left: -100px;
+  animation-duration: 18s;
+}
+
+.nebula-orb.orb-2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #10b981, transparent 70%);
+  bottom: -140px;
+  right: -120px;
+  animation-duration: 21s;
+  animation-delay: -5s;
+}
+
+.nebula-orb.orb-3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #3b82f6, transparent 70%);
+  top: 38%;
+  left: 42%;
+  animation-duration: 15s;
+  animation-delay: -3s;
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(45px, -35px) scale(1.12); }
+  100% { transform: translate(-35px, 40px) scale(0.95); }
+}
+
+.topbar {
+  background: rgba(10, 18, 34, 0.82) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+.brand h1 { color: #f8fafc !important; }
+.brand span { color: #94a3b8 !important; }
+
+.portal-card, .card {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+}
+
+.portal-hero {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.72) 55%, rgba(15, 118, 110, 0.45) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(12px);
+}
+
+
+/* =====================================================================
+   TYPEWRITER ANIMATION (Gaya AGRONOMY |)
+   ===================================================================== */
+.typewriter-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5em;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.5px;
+  gap: 2px;
+}
+
+#typewriterText {
+  background: linear-gradient(90deg, #4ade80, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  color: #ffffff;
+  font-weight: 900;
+  margin-left: 2px;
+  animation: blinkCursor 0.75s step-end infinite;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+
+/* STACKED TWO-LINE TYPEWRITER */
+.typewriter-title {
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-height: 3.1em !important;
+}
+
+.typewriter-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.3em;
+}
+
+#typewriterLine1, #typewriterLine2 {
+  background: linear-gradient(90deg, #4ade80, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+}
+
+
+/* =====================================================================
+   ANIMASI TEKS BRAND SMK NEGERI 1 BULAKAMBA (Tebal + Shimmer Glow)
+   ===================================================================== */
+.brand .brand-school-title {
+  font-size: 1.05rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+  background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 25%, #4ade80 50%, #38bdf8 75%, #f8fafc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: brandShimmer 4s linear infinite;
+  display: inline-block;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes brandShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* =====================================================================
+   RESPONSIVE DESIGN FOR SMARTPHONE & TABLET (Fix Topbar, Hero & Cards)
+   ===================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .topbar-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand .brand-school-title {
+    font-size: 0.85rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xp-pill {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 0 12px 44px;
+  }
+
+  .portal-hero {
+    padding: 26px 14px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+
+  .hero-logo-card {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .hero-logo-card img {
+    height: 58px;
+  }
+
+  .typewriter-title {
+    font-size: 1.25rem !important;
+    line-height: 1.3;
+    min-height: 3.3em !important;
+  }
+
+  .portal-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .portal-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .portal-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .app-badge {
+    width: 52px;
+    height: 52px;
+    font-size: 1.65rem;
+  }
+
+  .card {
+    padding: 16px 14px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .word-paper {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand .brand-school-title {
+    font-size: 0.76rem !important;
+  }
+
+  .typewriter-title {
+    font-size: 1.08rem !important;
+  }
+}
+
+
+/* CENTER ALIGN ICON & TITLE IN PORTAL CARDS */
+.portal-card {
+  align-items: center;
+  text-align: center;
+}
+
+.portal-card .btn {
+  width: 100%;
+}
+
+
+/* =====================================================================
+   UPGRADE 3D GLASSMORPHISM, BEVEL BADGES & TACTILE BUTTONS (v25)
+   ===================================================================== */
+.portal-hero {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72) 0%, rgba(17, 36, 58, 0.65) 55%, rgba(13, 148, 136, 0.36) 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+  box-shadow:
+    0 24px 55px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -18px 36px rgba(15, 23, 42, 0.32) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+.portal-card {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.84) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow:
+    0 20px 45px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  color: #f8fafc !important;
+  transform-style: preserve-3d;
+  perspective: 900px;
+}
+
+.portal-card:hover {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  box-shadow:
+    0 28px 60px rgba(2, 6, 23, 0.7),
+    0 0 28px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.portal-card.card-word:hover {
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  box-shadow: 0 28px 60px rgba(2, 6, 23, 0.7), 0 0 32px rgba(43, 87, 154, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+.portal-card.card-excel:hover {
+  border-color: rgba(52, 211, 153, 0.65) !important;
+  box-shadow: 0 28px 60px rgba(2, 6, 23, 0.7), 0 0 32px rgba(16, 124, 65, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+.portal-card.card-ppt:hover {
+  border-color: rgba(251, 146, 60, 0.65) !important;
+  box-shadow: 0 28px 60px rgba(2, 6, 23, 0.7), 0 0 32px rgba(196, 62, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.portal-card h3 {
+  color: #f8fafc !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transform: translateZ(22px);
+  transition: transform 0.25s ease;
+}
+
+/* 3D Bevel App Badges */
+.app-badge {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px !important;
+  transform: translateZ(34px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.app-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.badge-word {
+  background: linear-gradient(145deg, #4b8ae6 0%, #2b579a 55%, #163059 100%) !important;
+  box-shadow:
+    0 10px 22px rgba(43, 87, 154, 0.55),
+    0 5px 0 #142b52,
+    inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+.badge-excel {
+  background: linear-gradient(145deg, #22c55e 0%, #107c41 55%, #074422 100%) !important;
+  box-shadow:
+    0 10px 22px rgba(16, 124, 65, 0.55),
+    0 5px 0 #073d1f,
+    inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+.badge-ppt {
+  background: linear-gradient(145deg, #f97316 0%, #c43e1c 55%, #7c210b 100%) !important;
+  box-shadow:
+    0 10px 22px rgba(196, 62, 28, 0.55),
+    0 5px 0 #6b1d09,
+    inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+.portal-card:hover .app-badge {
+  transform: translateZ(46px) translateY(-4px) scale(1.06);
+}
+
+/* Tactile 3D Buttons */
+.portal-card .btn {
+  transform: translateZ(18px);
+  border-radius: 12px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease !important;
+}
+
+.portal-card .btn-word {
+  background: linear-gradient(180deg, #3b76cc 0%, #2b579a 100%) !important;
+  box-shadow: 0 5px 0 #163059, 0 10px 20px rgba(43, 87, 154, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.portal-card .btn-word:hover { filter: brightness(1.08); }
+.portal-card .btn-word:active {
+  transform: translateZ(18px) translateY(3px) !important;
+  box-shadow: 0 2px 0 #163059, 0 4px 10px rgba(43, 87, 154, 0.35) !important;
+}
+
+.portal-card .btn-excel {
+  background: linear-gradient(180deg, #16a34a 0%, #107c41 100%) !important;
+  box-shadow: 0 5px 0 #073d1f, 0 10px 20px rgba(16, 124, 65, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.portal-card .btn-excel:hover { filter: brightness(1.08); }
+.portal-card .btn-excel:active {
+  transform: translateZ(18px) translateY(3px) !important;
+  box-shadow: 0 2px 0 #073d1f, 0 4px 10px rgba(16, 124, 65, 0.35) !important;
+}
+
+.portal-card .btn-ppt {
+  background: linear-gradient(180deg, #ea580c 0%, #c43e1c 100%) !important;
+  box-shadow: 0 5px 0 #6b1d09, 0 10px 20px rgba(196, 62, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+.portal-card .btn-ppt:hover { filter: brightness(1.08); }
+.portal-card .btn-ppt:active {
+  transform: translateZ(18px) translateY(3px) !important;
+  box-shadow: 0 2px 0 #6b1d09, 0 4px 10px rgba(196, 62, 28, 0.35) !important;
+}
+
+
+/* =====================================================================
+   FIX BLUR PADA ICON W, X, P & TEKS KARTU 3D (v26)
+   ===================================================================== */
+.portal-card {
+  transform-style: flat !important;
+  perspective: none !important;
+}
+
+.portal-card h3 {
+  transform: none !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-badge {
+  transform: none !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.app-badge::before {
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%) !important;
+}
+
+.portal-card:hover .app-badge {
+  transform: translateY(-4px) scale(1.05) !important;
+}
+
+.portal-card .btn {
+  transform: none !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.portal-card .btn-word:active,
+.portal-card .btn-excel:active,
+.portal-card .btn-ppt:active {
+  transform: translateY(3px) !important;
+}
+
+
+/* =====================================================================
+   FITUR LOGIN & PROTEKSI PASSWORD (v27)
+   ===================================================================== */
+.login-pill {
+  cursor: pointer;
+  border: 1px solid #fde68a;
+  font-family: inherit;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.login-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
+}
+
+.login-pill.logged-in {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+
+.login-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+}
+
+.login-modal-backdrop.open {
+  display: flex;
+  animation: fadeSlide 0.22s ease;
+}
+
+.login-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px;
+  padding: 28px 24px 24px;
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.login-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.login-close:hover {
+  color: #f8fafc;
+}
+
+.login-modal-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  color: #f8fafc;
+}
+
+.login-modal-card p {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+#loginPassword {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+#loginPassword:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.login-error {
+  min-height: 18px;
+  font-size: 0.82rem;
+  color: #f87171;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.btn-login-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+.btn-login-submit:hover {
+  filter: brightness(1.08);
+}
+
+
+/* =====================================================================
+   SEJAJARKAN TEKS SMK NEGERI 1 BULAKAMBA TEPAT DI TENGAH LOGO (v28)
+   ===================================================================== */
+.brand {
+  align-items: center !important;
+}
+
+.brand > div {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.brand .brand-school-title {
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-top: 1px;
+}
+
+
+/* =====================================================================
+   TENGAH SEMPURNA (VERTICAL & HORIZONTAL) UNTUK HERO TITLE (v29)
+   ===================================================================== */
+.portal-hero {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.portal-hero h2.typewriter-title {
+  margin-bottom: 0 !important;
+  min-height: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.typewriter-line {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.typewriter-cursor {
+  position: absolute !important;
+  left: 100% !important;
+  margin-left: 2px !important;
+}
+
+
+/* =====================================================================
+   PRELOADER / SAFELAYOUT LOADING (NEBULA DUAL-ORBIT, v30)
+   ===================================================================== */
+.page-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: radial-gradient(circle at 50% 45%, #0c1a30 0%, #060b16 70%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.page-preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.preloader-logo-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+  animation: preloaderPulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(56, 189, 248, 0.4); }
+  50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(74, 222, 128, 0.6); }
+}
+
+.preloader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  pointer-events: none;
+}
+
+.preloader-ring-outer {
+  inset: 0;
+  border-top-color: #38bdf8;
+  border-right-color: rgba(56, 189, 248, 0.35);
+  animation: orbitSpinCW 1.6s linear infinite;
+}
+
+.preloader-ring-inner {
+  inset: 12px;
+  border-bottom-color: #4ade80;
+  border-left-color: rgba(74, 222, 128, 0.35);
+  animation: orbitSpinCCW 1.2s linear infinite;
+}
+
+@keyframes orbitSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.preloader-bar {
+  width: 200px;
+  height: 5px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  display: block;
+  height: 100%;
+  width: 45%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8, #4ade80, #38bdf8);
+  animation: preloaderShimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes preloaderShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.preloader-text {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #e2e8f0;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  margin: 0;
+}
+
+
+/* =====================================================================
+   PRELOADER v31: GREY BACKGROUND + TRANSPARENT LOGO + INFORMATIKA-NEBULA
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #475569 0%, #334155 55%, #1e293b 100%) !important;
+}
+
+.preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 108px !important;
+  height: 108px !important;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 6px 24px rgba(74, 222, 128, 0.55)); }
+}
+
+.preloader-bar {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.preloader-text {
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+  letter-spacing: 0.8px !important;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.55) !important;
+}
+
+
+/* =====================================================================
+   PRELOADER v32: OFF-WHITE / LIGHT GREY + HIGH CONTRAST LOGO + CLEAR RINGS
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.preloader-logo-wrap {
+  width: 176px !important;
+  height: 176px !important;
+}
+
+.preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 112px !important;
+  height: 112px !important;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
+}
+
+.preloader-ring-outer {
+  border-top-color: #0284c7 !important;
+  border-right-color: rgba(2, 132, 199, 0.35) !important;
+}
+
+.preloader-ring-inner {
+  inset: 14px !important;
+  border-bottom-color: #16a34a !important;
+  border-left-color: rgba(22, 163, 74, 0.35) !important;
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.14)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 8px 20px rgba(2, 132, 199, 0.28)); }
+}
+
+.preloader-bar {
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+
+.preloader-bar-fill {
+  background: linear-gradient(90deg, #0284c7, #16a34a, #0284c7) !important;
+}
+
+.preloader-text {
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: 0.8px !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+
+/* =====================================================================
+   PRELOADER v33: NO. 6 — ORBITING DOTS (TITIK MENGORBIT) + OFF-WHITE BG
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.preloader-logo-wrap {
+  position: relative !important;
+  width: 190px !important;
+  height: 190px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 112px !important;
+  height: 112px !important;
+  position: relative !important;
+  z-index: 3 !important;
+  animation: preloaderFloatSoft 2.8s ease-in-out infinite !important;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
+}
+
+@keyframes preloaderFloatSoft {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+.orbit-path {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed rgba(15, 23, 42, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-path-1 {
+  inset: 4px;
+  animation: orbitSpinCW 2.4s linear infinite;
+}
+
+.orbit-path-2 {
+  inset: 16px;
+  border-style: solid;
+  border-color: rgba(2, 132, 199, 0.16);
+  animation: orbitSpinCCW 1.9s linear infinite;
+}
+
+.orbit-path-3 {
+  inset: 28px;
+  border-style: dotted;
+  border-color: rgba(22, 163, 74, 0.22);
+  animation: orbitSpinCW 1.5s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.dot-blue {
+  background: #2563eb;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.65);
+}
+
+.dot-green {
+  background: #16a34a;
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.65);
+}
+
+.dot-cyan {
+  background: #06b6d4;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.7);
+}
+
+
+/* =====================================================================
+   PRELOADER v34: NO. 4 — MORPHING LIQUID AURA + OFF-WHITE BG
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.preloader-logo-wrap {
+  position: relative !important;
+  width: 210px !important;
+  height: 210px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 118px !important;
+  height: 118px !important;
+  position: relative !important;
+  z-index: 3 !important;
+  animation: preloaderFloatSoft 3s ease-in-out infinite !important;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.18));
+}
+
+.aura-blob {
+  position: absolute;
+  inset: 14px;
+  border-radius: 42% 58% 64% 36% / 44% 38% 62% 56%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aura-blob-1 {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(16, 185, 129, 0.36));
+  filter: blur(18px);
+  animation: morphAura1 5.5s ease-in-out infinite alternate;
+}
+
+.aura-blob-2 {
+  inset: 24px;
+  background: linear-gradient(225deg, rgba(37, 99, 235, 0.28), rgba(52, 211, 153, 0.32));
+  filter: blur(10px);
+  animation: morphAura2 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes morphAura1 {
+  0% {
+    border-radius: 42% 58% 64% 36% / 44% 38% 62% 56%;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 62% 38% 42% 58% / 56% 62% 38% 44%;
+    transform: rotate(90deg) scale(1.1);
+  }
+  100% {
+    border-radius: 36% 64% 58% 42% / 60% 42% 58% 40%;
+    transform: rotate(180deg) scale(0.96);
+  }
+}
+
+@keyframes morphAura2 {
+  0% {
+    border-radius: 58% 42% 38% 62% / 52% 60% 40% 48%;
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    border-radius: 38% 62% 60% 40% / 40% 46% 54% 60%;
+    transform: rotate(-80deg) scale(1.08);
+  }
+  100% {
+    border-radius: 54% 46% 44% 56% / 62% 38% 62% 38%;
+    transform: rotate(-160deg) scale(1);
+  }
+}
+
+
+/* =====================================================================
+   PRELOADER v35: NO. 3 — FLOATING + SHIMMER SCAN + OFF-WHITE BG
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.preloader-logo-wrap.preloader-shimmer-wrap {
+  position: relative !important;
+  width: 156px !important;
+  height: 156px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 24px !important;
+  animation: preloaderLevitate 2.8s ease-in-out infinite !important;
+}
+
+@keyframes preloaderLevitate {
+  0%, 100% {
+    transform: translateY(0px);
+    filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.14));
+  }
+  50% {
+    transform: translateY(-10px);
+    filter: drop-shadow(0 20px 26px rgba(2, 132, 199, 0.22));
+  }
+}
+
+.preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 122px !important;
+  height: 122px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+.shimmer-scan-overlay {
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 140%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-24deg);
+  animation: shimmerSweep 2.2s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { left: -120%; }
+  65%, 100% { left: 165%; }
+}
+
+
+/* =====================================================================
+   PRELOADER v36: NO. 2 — 3D FLIP / COIN SPIN + OFF-WHITE BG
+   ===================================================================== */
+.page-preloader {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.preloader-logo-wrap.preloader-flip-wrap {
+  position: relative !important;
+  width: 156px !important;
+  height: 156px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  perspective: 900px !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  animation: none !important;
+}
+
+.preloader-flip-wrap .preloader-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  width: 120px !important;
+  height: 120px !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transform-style: preserve-3d !important;
+  animation: preloaderCoinFlip 2.4s ease-in-out infinite !important;
+  filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.16));
+}
+
+@keyframes preloaderCoinFlip {
+  0% {
+    transform: rotateY(0deg) scale(1);
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+  }
+  45% {
+    transform: rotateY(180deg) scale(1.06);
+    filter: drop-shadow(0 14px 24px rgba(2, 132, 199, 0.25));
+  }
+  55% {
+    transform: rotateY(180deg) scale(1.06);
+    filter: drop-shadow(0 14px 24px rgba(2, 132, 199, 0.25));
+  }
+  100% {
+    transform: rotateY(360deg) scale(1);
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+  }
+}
+
+
+/* =====================================================================
+   PRELOADER v37: NO. 2 — 3D FLIP / COIN SPIN 2X (720deg)
+   ===================================================================== */
+.preloader-flip-wrap .preloader-logo {
+  animation: preloaderCoinFlip2x 2.4s ease-in-out infinite !important;
+}
+
+@keyframes preloaderCoinFlip2x {
+  0% {
+    transform: rotateY(0deg) scale(1);
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+  }
+  50% {
+    transform: rotateY(360deg) scale(1.06);
+    filter: drop-shadow(0 14px 24px rgba(2, 132, 199, 0.25));
+  }
+  100% {
+    transform: rotateY(720deg) scale(1);
+    filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.14));
+  }
+}
+
+
+/* =====================================================================
+   PRELOADER v39: RAPATKAN JARAK LOGO & TEKS INFORMATIKA - NEBULA (1,5 SPASI)
+   ===================================================================== */
+.preloader-box {
+  gap: 0px !important;
+}
+
+.preloader-logo-wrap.preloader-flip-wrap {
+  width: 128px !important;
+  height: 128px !important;
+}
+
+.preloader-text {
+  margin-top: 8px !important;
+  line-height: 1.5 !important;
+}
+
+
+/* =====================================================================
+   PRELOADER v42: ANIMASI TYPING TANPA KURSOR (INFORMATIKA - NEBULA)
+   ===================================================================== */
+.preloader-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
+  animation: preloaderTyping 1.6s steps(20, end) 0.2s forwards;
+}
+
+@keyframes preloaderTyping {
+  from { max-width: 0; }
+  to { max-width: 300px; }
+}
+
+
+/* =====================================================================
+   PRELOADER v43: EFEK 3D PADA LOGO & TAGLINE INFORMATIKA - NEBULA
+   ===================================================================== */
+.preloader-box {
+  perspective: 1000px;
+}
+
+/* Efek 3D Timbul pada Logo (Tetap mempertahankan animasi 3D Flip 2x) */
+.preloader-flip-wrap .preloader-logo {
+  filter: drop-shadow(0 2px 0 rgba(15, 23, 42, 0.25))
+          drop-shadow(0 4px 0 rgba(15, 23, 42, 0.18))
+          drop-shadow(0 6px 0 rgba(15, 23, 42, 0.12))
+          drop-shadow(0 16px 24px rgba(15, 23, 42, 0.35)) !important;
+  transform-style: preserve-3d;
+}
+
+/* Efek 3D Extruded (Timbul) pada Tagline Informatika - Nebula */
+.preloader-text {
+  font-size: 1.25rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px !important;
+  color: #0f172a !important;
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #94a3b8,
+    0 3px 0 #64748b,
+    0 4px 0 #475569,
+    0 5px 8px rgba(15, 23, 42, 0.35),
+    0 10px 18px rgba(2, 132, 199, 0.28) !important;
+  transform: perspective(500px) rotateX(12deg);
+  transform-origin: center bottom;
+}
+
+
+/* =====================================================================
+   PRELOADER v44: LOGO DIBESARKAN & TAGLINE LEBIH DEKAT DENGAN LOGO
+   ===================================================================== */
+.preloader-logo-wrap.preloader-flip-wrap {
+  width: 158px !important;
+  height: 158px !important;
+}
+
+.preloader-flip-wrap .preloader-logo {
+  width: 148px !important;
+  height: 148px !important;
+}
+
+.preloader-text {
+  margin-top: 2px !important;
+}
+
+
+/* =====================================================================
+   LOGIN & LOGOUT BUTTON COLORS (v45)
+   Login: Kuning, Hover Hijau | Logout: Biru, Hover Merah
+   ===================================================================== */
+.login-pill {
+  background: #facc15 !important;
+  color: #0f172a !important;
+  border: 1px solid #eab308 !important;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.15s ease, box-shadow 0.2s ease !important;
+}
+
+.login-pill:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #15803d !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.45) !important;
+}
+
+.login-pill.logged-in {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+}
+
+.login-pill.logged-in:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #b91c1c !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45) !important;
+}
+
+
+/* =====================================================================
+   HEADER CENTER ALIGNMENT UNTUK HALAMAN MATERI (v49)
+   ===================================================================== */
+.topbar-inner:has(.nav-pills) {
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.topbar-inner:has(.nav-pills) .brand {
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100%;
+}
+
+.topbar-inner:has(.nav-pills) .nav-pills {
+  justify-content: center !important;
+}
+
+
+/* =====================================================================
+   FIX ICON W, X, P BENAR-BENAR CENTER DI DALAM KOTAK BRAND-ICON (v50)
+   ===================================================================== */
+.topbar-inner:has(.nav-pills) .brand-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.topbar-inner:has(.nav-pills) .brand h1 {
+  margin: 0 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+
+/* =====================================================================
+   RESPONSIVE FIX UNTUK HALAMAN MATERI DI SEMUA PERANGKAT (v51)
+   ===================================================================== */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 12px 14px;
+  }
+
+  .topbar-inner:has(.nav-pills) {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand {
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    text-align: center !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    font-size: 0.9rem !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-pills {
+    width: 100% !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn {
+    padding: 6px 11px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .login-pill {
+    margin-top: 2px !important;
+    padding: 6px 16px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .word-toolbar {
+    justify-content: center;
+  }
+
+  .tool-btn {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+
+  .ppt-stage {
+    padding: 18px 12px;
+    min-height: 220px;
+  }
+
+  .ppt-slide-box {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    font-size: 0.8rem !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn {
+    padding: 5px 10px !important;
+    font-size: 0.74rem !important;
+  }
+}
+
+
+/* =====================================================================
+   MOBILE HAMBURGER MENU (STYLE SMKN1BULAKAMBA.SCH.ID, v52)
+   ===================================================================== */
+.mobile-menu-toggle {
+  display: none;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: #1e293b;
+  border-color: #38bdf8;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner:has(.nav-pills) {
+    position: relative;
+    gap: 8px !important;
+  }
+
+  .mobile-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    margin-left: auto;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-pills {
+    display: none !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    background: #1f2429 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+    padding: 4px 0 !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-pills.mobile-open {
+    display: flex !important;
+    animation: fadeSlide 0.22s ease;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn {
+    width: 100% !important;
+    text-align: left !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    padding: 12px 16px !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.4px !important;
+    transform: none !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn:last-child {
+    border-bottom: none !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn.word-active {
+    background: var(--word) !important;
+    color: #ffffff !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn.excel-active {
+    background: var(--excel) !important;
+    color: #ffffff !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-btn.ppt-active {
+    background: var(--ppt) !important;
+    color: #ffffff !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .login-pill {
+    align-self: center !important;
+  }
+}
+
+
+/* =====================================================================
+   COMPACT 1-ROW MOBILE HEADER (OPSI 1, v53)
+   Brand di kiri, tombol Login/Logout + Hamburger sejajar di kanan
+   ===================================================================== */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 8px 12px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand {
+    order: 1 !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 8px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.92rem !important;
+    border-radius: 8px !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .login-pill {
+    order: 2 !important;
+    margin: 0 !important;
+    padding: 5px 11px !important;
+    font-size: 0.74rem !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .mobile-menu-toggle {
+    order: 3 !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    font-size: 1.15rem !important;
+    flex-shrink: 0 !important;
+    align-self: center !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .nav-pills {
+    order: 4 !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    font-size: 0.72rem !important;
+  }
+  .topbar-inner:has(.nav-pills) .login-pill {
+    padding: 4px 9px !important;
+    font-size: 0.7rem !important;
+  }
+  .topbar-inner:has(.nav-pills) .mobile-menu-toggle {
+    padding: 4px 8px !important;
+    font-size: 1.05rem !important;
+  }
+}
+
+
+/* =====================================================================
+   HEADER MATERI TANPA TOMBOL LOGIN/LOGOUT + FIX OVERFLOW (v54)
+   ===================================================================== */
+@media (max-width: 768px) {
+  .topbar-inner:has(.nav-pills) .brand > div {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+    overflow: hidden !important;
+  }
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+
+/* =====================================================================
+   FIX ICON W/X/P MELEBAR + TAGLINE DIBAWAH JUDUL PADA MOBILE (v55)
+   ===================================================================== */
+.brand-sep {
+  display: inline;
+}
+.brand-main,
+.brand-tagline {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner:has(.nav-pills) .brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  /* Fix icon W, X, P agar selalu kotak 36x36 dan tidak ikut melar */
+  .topbar-inner:has(.nav-pills) .brand-icon,
+  .topbar-inner:has(.nav-pills) .brand > div.brand-icon {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    font-size: 1rem !important;
+    border-radius: 9px !important;
+  }
+
+  /* Pembungkus teks judul + tagline */
+  .topbar-inner:has(.nav-pills) .brand > div:not(.brand-icon) {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    overflow: hidden !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand h1 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+    width: 100% !important;
+    margin: 0 !important;
+    gap: 2px !important;
+    white-space: normal !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand-sep {
+    display: none !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand-main {
+    display: block !important;
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    color: #f8fafc !important;
+    white-space: nowrap !important;
+  }
+
+  .topbar-inner:has(.nav-pills) .brand-tagline {
+    display: block !important;
+    font-size: 0.66rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    color: #94a3b8 !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar-inner:has(.nav-pills) .brand-main {
+    font-size: 0.85rem !important;
+  }
+  .topbar-inner:has(.nav-pills) .brand-tagline {
+    font-size: 0.62rem !important;
+  }
+}
+
+
+/* =====================================================================
+   INTERACTIVE SIMULATORS & LEARNING ANIMATIONS (v56)
+   ===================================================================== */
+.sim-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sim-explain-box {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  color: #0c4a6e;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  animation: fadeSlide 0.28s ease;
+}
+
+.sim-paper-glow {
+  transition: all 0.25s ease;
+}
+
+/* Excel Interactive Cell Grid & Formula Bar */
+.sim-formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  font-family: Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.sim-name-box {
+  background: #ffffff;
+  border: 1.5px solid var(--excel);
+  color: var(--excel-dark);
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 6px;
+  min-width: 52px;
+  text-align: center;
+}
+
+.sim-fx-icon {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  color: var(--excel);
+  font-size: 1rem;
+  padding: 0 4px;
+}
+
+.sim-fx-input {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: #0f172a;
+  font-weight: 700;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.sim-cell-grid td {
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+  user-select: none;
+}
+
+.sim-cell-grid td:hover {
+  background: #dcfce7 !important;
+}
+
+.sim-cell-grid th.sim-hl-header {
+  background: var(--excel) !important;
+  color: #ffffff !important;
+}
+
+.sim-cell-grid td.sim-hl-active {
+  background: #bbf7d0 !important;
+  color: #064e3b !important;
+  font-weight: 900;
+  outline: 2.5px solid var(--excel);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+/* PEMDAS Animation Stage */
+.sim-pemdas-stage {
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.sim-pemdas-eq {
+  font-family: Consolas, monospace;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 1px;
+  animation: popScale 0.3s ease;
+}
+
+.sim-pemdas-highlight {
+  display: inline-block;
+  background: #fef08a;
+  color: #854d0e;
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 2px solid #eab308;
+  animation: pulseHighlight 0.9s ease infinite alternate;
+}
+
+@keyframes popScale {
+  from { transform: scale(0.92); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseHighlight {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@media (max-width: 640px) {
+  .sim-pemdas-eq { font-size: 1.15rem; }
+  .sim-explain-box { font-size: 0.82rem; }
+}
+
+
+/* =====================================================================
+   EXCEL STUDIO RUMUS — TABEL PREVIEW & ANIMASI RANGE (v57)
+   ===================================================================== */
+.fx-sim-wrap {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.fx-sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.fx-sim-table td {
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.fx-sim-table td.fx-cell-scan {
+  background: #fef08a !important;
+  color: #854d0e !important;
+  font-weight: 900;
+  outline: 2.5px solid #eab308;
+  outline-offset: -2px;
+  transform: scale(1.03);
+}
+
+.fx-sim-table td.fx-cell-winner {
+  background: #bbf7d0 !important;
+  color: #064e3b !important;
+  font-weight: 900;
+  outline: 2.5px solid var(--excel);
+  outline-offset: -2px;
+}
+
+.fx-sim-table td.fx-cell-fail {
+  background: #fecaca !important;
+  color: #991b1b !important;
+  font-weight: 900;
+  outline: 2.5px solid #ef4444;
+  outline-offset: -2px;
+}
+
+.fx-sim-table tr.fx-row-result td {
+  background: #e6f5ec;
+  color: var(--excel-dark);
+  border-top: 2.5px solid var(--excel);
+}
+
+.fx-sim-table tr.fx-row-result td.fx-result-pop {
+  background: var(--excel) !important;
+  color: #ffffff !important;
+  animation: popScale 0.35s ease;
+}
